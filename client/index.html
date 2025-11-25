@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multiplayer Pong Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="menu" class="menu">
+        <h1>🏓 Multiplayer Pong</h1>
+        <div class="menu-content">
+            <input type="text" id="playerName" placeholder="Enter your name" maxlength="20">
+            <input type="text" id="roomId" placeholder="Room ID (e.g., room1)" maxlength="20">
+            <button id="joinBtn">Join Game</button>
+            <p class="info">Maximum 2 players per room</p>
+        </div>
+    </div>
+
+    <div id="game" class="game hidden">
+        <div class="game-header">
+            <div id="score">Waiting for players...</div>
+            <div id="roomInfo"></div>
+            <button id="leaveBtn" class="leave-btn">Leave Game</button>
+        </div>
+        <canvas id="gameCanvas"></canvas>
+        <div class="controls">
+            <p>Use Arrow Keys ↑↓ or W/S to move your paddle</p>
+            <div id="playersList" class="players-list"></div>
+        </div>
+    </div>
+
+    <script>
+        // Configuration that can be set via environment variables during build/deployment
+        window.SOCKET_SERVER_URL = '${SOCKET_SERVER_URL}' === '$' + '{SOCKET_SERVER_URL}' ? undefined : '${SOCKET_SERVER_URL}';
+        window.SERVER_PORT = '${SERVER_PORT}' === '$' + '{SERVER_PORT}' ? undefined : '${SERVER_PORT}';
+    </script>
+    <script src="https://cdn.socket.io/4.6.1/socket.io.min.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>

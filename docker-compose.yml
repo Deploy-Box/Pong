@@ -1,0 +1,38 @@
+services:
+  server:
+    build: ./server
+    container_name: pong-server
+    expose:
+      - "8080"
+    environment:
+      - PORT=8080
+    networks:
+      - pong-network
+    restart: unless-stopped
+
+  client:
+    build: ./client
+    container_name: pong-client
+    expose:
+      - "3000"
+    networks:
+      - pong-network
+    depends_on:
+      - server
+    restart: unless-stopped
+
+  nginx:
+    build: ./nginx
+    container_name: pong-nginx
+    ports:
+      - "9000:80"
+    networks:
+      - pong-network
+    depends_on:
+      - server
+      - client
+    restart: unless-stopped
+
+networks:
+  pong-network:
+    driver: bridge
